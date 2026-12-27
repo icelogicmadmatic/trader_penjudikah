@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="riso">
+  <title>Trader Penjudi? Obrolan Warung Kopi Soal Futures, Options, dan Dunia Nyata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f7f3ea;
+      --surface-container-low: #ffffff;
+      --surface-container: #efe8d8;
+      --surface-container-high: #fff8b3;
+
+      /* Ink */
+      --on-surface: #1d2a5a;
+      --on-surface-variant: #3d4775;
+
+      /* Rules */
+      --outline: #1d2a5a;
+      --outline-variant: #c3c6d9;
+
+      /* Accents */
+      --primary: #006aa8;
+      --on-primary: #ffffff;
+      --primary-container: #ffe800;
+      --on-primary-container: #1d2a5a;
+      --secondary: #ff52b4;
+      --tertiary: #d00074;
+      --error: #c0262d;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0078bf;
+      --data-2: #d00074;
+      --data-3: #1d2a5a;
+      --data-4: #d9531e;
+      --data-context: #b4b8cc;
+
+      /* Fonts */
+      --font-headline: 'Archivo', sans-serif;
+      --font-body: 'Work Sans', sans-serif;
+      --font-label: 'Space Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --misregister: 3px 2px 0 rgb(255 82 180 / 0.85);
+      --ink-border: 2px solid var(--outline);
+      --offset-pink: 5px 5px 0 var(--secondary);
+      --offset-blue: 5px 5px 0 var(--primary);
+      --offset-sm: 3px 3px 0 var(--primary);
+      --offset-sm-pink: 3px 3px 0 var(--secondary);
+      --halftone: radial-gradient(rgb(29 42 90 / 0.08) 1px, transparent 1.2px);
+      --halftone-size: 6px 6px;
+
+      /* Shared tokens */
+      --positive: #006a5b;
+      --warning: #b83d0c;
+      --focus: var(--primary);
+
+      /* Type scale - Narrative */
+      --display-size: clamp(2.5rem, 1.5rem + 4.4vw, 4.75rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      background-image: var(--halftone);
+      background-size: var(--halftone-size);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    p + p {
+      margin-top: var(--space-md);
+    }
+
+    .misregister {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.02;
+      color: var(--primary);
+      text-shadow: var(--misregister);
+    }
+
+    .display-title {
+      font-size: var(--display-size);
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      line-height: 1.3;
+    }
+
+    .stamp-alt {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--ink-border);
+    }
+
+    .highlight-flood {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 var(--space-xs);
+      font-weight: 600;
+    }
+
+    .kicker-magenta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+    }
+
+    /* Ink Blocks & Containers */
+    .ink-block {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+    }
+
+    .ink-block-blue {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+    }
+
+    .ink-block-yellow {
+      background: var(--surface-container-high);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+    }
+
+    .ink-block-recessed {
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-grid .ink-block:nth-child(even) {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+
+    /* Section Dividers */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-xl);
+      border-top: var(--ink-border);
+    }
+
+    .section-head {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Masthead & Hero */
+    .masthead {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .masthead-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--ink-border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .hero-copy {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .hero-lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.325rem);
+      font-weight: 500;
+      color: var(--on-surface);
+      max-width: 56ch;
+    }
+
+    .hero-art-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+
+    .toc-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface);
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .toc-pill:hover {
+      background: var(--primary-container);
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+
+    /* Key Figures */
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(2rem, 1.6rem + 1.5vw, 2.75rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+
+    /* Asymmetric Narrative Split */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .split-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Coffee Chat Callout */
+    .kopi-note {
+      background: var(--surface-container);
+      border-left: 5px solid var(--primary);
+      border-top: var(--ink-border);
+      border-right: var(--ink-border);
+      border-bottom: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--secondary);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm);
+    }
+
+    .btn-primary:hover {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+
+    .btn-secondary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-sm);
+    }
+
+    .btn-secondary:hover {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+
+    .btn-ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: none;
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-container);
+    }
+
+    .btn-ghost.is-active,
+    .btn-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--offset-sm-pink);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Controls & Sliders */
+    .control-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background: var(--secondary);
+      border: var(--ink-border);
+      box-shadow: 2px 2px 0 var(--primary);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background: var(--secondary);
+      border: var(--ink-border);
+      box-shadow: 2px 2px 0 var(--primary);
+      cursor: pointer;
+    }
+
+    .readout-badge {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.5rem;
+      font-variant-numeric: tabular-nums;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      min-width: 108px;
+      text-align: center;
+    }
+
+    /* Container queries for interactive cards */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .ledger-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+
+    @container (max-width: 520px) {
+      .ledger-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ledger-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .ledger-card.is-yellow {
+      background: var(--surface-container-high);
+    }
+
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.95rem;
+    }
+
+    .ledger-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .ledger-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--ink-border);
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.25rem;
+    }
+
+    .num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    .val-pos { color: var(--positive); }
+    .val-neg { color: var(--tertiary); }
+    .val-warn { color: var(--warning); }
+
+    /* Charts & SVGs */
+    .chart-shell {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-sm);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .chart-box {
+      width: 100%;
+      min-height: 250px;
+      display: block;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .chart-mark-blue {
+      fill: var(--data-1);
+      mix-blend-mode: multiply;
+    }
+
+    .chart-mark-magenta {
+      fill: var(--data-2);
+      mix-blend-mode: multiply;
+    }
+
+    .chart-mark-navy {
+      fill: var(--data-3);
+      mix-blend-mode: multiply;
+    }
+
+    .chart-mark-orange {
+      fill: var(--data-4);
+      mix-blend-mode: multiply;
+    }
+
+    .axis-text {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+    }
+
+    .anno-text {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 700;
+      fill: var(--on-surface);
+    }
+
+    .grid-line {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: 4 4;
+    }
+
+    .baseline-rule {
+      stroke: var(--outline);
+      stroke-width: 2;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table.riso-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+
+    table.riso-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--ink-border);
+      color: var(--on-surface);
+    }
+
+    table.riso-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    table.riso-table tr.is-featured {
+      background: var(--surface-container-high);
+    }
+
+    /* Radar Tabs & Domino Chain */
+    .radar-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .radar-menu {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .radar-btn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 48px;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .radar-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .radar-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--offset-sm-pink);
+    }
+
+    /* Domino Stepper */
+    .domino-track {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .domino-node {
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      text-align: left;
+      min-height: 64px;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .domino-node.is-reached {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-sm);
+    }
+
+    .domino-node.is-current {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--offset-sm-pink);
+    }
+
+    .domino-node.is-current .mono-label {
+      color: var(--primary-container);
+    }
+
+    /* Quiz / Case Study Cards */
+    .quiz-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .quiz-feedback {
+      padding: var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .quiz-feedback.is-correct {
+      background: var(--surface-container-high);
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .zine-footer {
+      border-top: var(--ink-border);
+      padding-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .sources-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 760px) {
+      .hero-grid,
+      .split-asymmetric,
+      .split-reverse,
+      .radar-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .ink-block,
+      .ink-block-blue,
+      .ink-block-yellow,
+      .ink-block-recessed {
+        padding: var(--space-md);
+      }
+      .slider-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- MASTHEAD & HERO -->
+    <header class="masthead">
+      <div class="masthead-bar">
+        <span class="stamp">ZINE WARUNG KOPI // EDISI DERIVATIF</span>
+        <span class="mono-label">OBROLAN SANTAI · 4 SIMULATOR INTERAKTIF</span>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="kicker-magenta">BONGKAR MITOS PASAR KEUANGAN &amp; KRIPTO</p>
+          <h1 class="misregister display-title">Trader Penjudi?</h1>
+          <p class="subhead">Memahami Bagaimana Futures, Options, dan Prediction Markets Membentuk Dunia Nyata.</p>
+          <p class="hero-lede">
+            Tarik kursi dulu, kopinya baru diseduh. Banyak yang mengira pasar derivatif cuma meja taruhan buat nebak harga naik atau turun. Padahal, di balik layar grafik itu, maskapai mengunci harga avtur, penambang Bitcoin menjaga uang listrik, sampai probabilitas suku bunga The Fed ikut diracik.
+          </p>
+          <nav class="toc-strip" aria-label="Peta obrolan">
+            <a class="toc-pill" href="#bab-hedging">01. Tukar Risiko</a>
+            <a class="toc-pill" href="#bab-fedwatch">02. Radar FedWatch</a>
+            <a class="toc-pill" href="#bab-discovery">03. Price Discovery</a>
+            <a class="toc-pill" href="#bab-bitcoin">04. Ekosistem Bitcoin</a>
+            <a class="toc-pill" href="#bab-vonis">05. Uji Kasus</a>
+          </nav>
+        </div>
+
+        <figure class="hero-art-card" aria-label="Ilustrasi risograph cangkir kopi dan kurva futures">
+          <svg viewBox="0 0 360 300" class="chart-svg" aria-hidden="true">
+            <!-- Overprint geometric riso print: yellow flood + pink + blue -->
+            <circle cx="248" cy="96" r="68" class="chart-mark-magenta" opacity="0.82"></circle>
+            <circle cx="195" cy="112" r="54" class="chart-mark-blue" opacity="0.85"></circle>
+            <rect x="28" y="218" width="304" height="54" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"></rect>
+
+            <!-- Steam turning into futures price curve -->
+            <path d="M 118 158 C 118 128, 152 128, 152 104 C 152 84, 185 96, 206 72 C 224 52, 260 66, 294 36" fill="none" stroke="var(--outline)" stroke-width="3.5" stroke-linecap="round"></path>
+            <circle cx="206" cy="72" r="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"></circle>
+            <circle cx="294" cy="36" r="7" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2.5"></circle>
+
+            <!-- Coffee cup in navy & blue overprint -->
+            <path d="M 74 166 H 178 V 196 C 178 218, 156 232, 126 232 C 96 232, 74 218, 74 196 Z" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"></path>
+            <path d="M 178 176 H 196 C 208 176, 208 206, 194 206 H 178" fill="none" stroke="var(--outline)" stroke-width="3"></path>
+            <rect x="86" y="176" width="80" height="14" rx="3" class="chart-mark-blue" opacity="0.85"></rect>
+
+            <!-- Stamp annotation inside print -->
+            <text x="44" y="250" class="anno-text">KOPI PANAS + KONTRAK BERJANGKA</text>
+            <text x="206" y="198" class="axis-text">RISK TRANSFER</text>
+          </svg>
+          <figcaption class="mono-label">CETAK RISOWARUNG // DUA TINTA, SATU MEJA OBROLAN</figcaption>
+        </figure>
+      </div>
+
+      <!-- Key figures row -->
+      <div class="card-grid">
+        <article class="ink-block reveal-item">
+          <span class="mono-label">01 // PROBABILITAS FEDWATCH</span>
+          <div class="kpi-value">100 − F</div>
+          <p class="kicker-magenta">BUKAN SURVEI EKONOM, TAPI HARGA FUTURES</p>
+        </article>
+        <article class="ink-block reveal-item">
+          <span class="mono-label">02 // CONTOH MASKAPAI</span>
+          <div class="kpi-value">$82/BBL</div>
+          <p class="kicker-magenta">BIAYA EFEKTIF TERKUNCI WALAU SPOT JADI $100</p>
+        </article>
+        <article class="ink-block reveal-item">
+          <span class="mono-label">03 // PENYESUAIAN JARINGAN BTC</span>
+          <div class="kpi-value">2.016 BLOK</div>
+          <p class="kicker-magenta">DIFFICULTY ADAPTIF, TAPI LISTRIK TETAP FIAT</p>
+        </article>
+      </div>
+    </header>
+
+    <!-- CHAPTER 1: HEDGING & RISK TRANSFER -->
+    <section id="bab-hedging" class="section-block">
+      <div class="section-head">
+        <span class="stamp">BAB 01 // TUKAR RISIKO</span>
+        <h2 class="misregister section-title">Maskapai Tidak Sedang Berjudi Minyak</h2>
+        <p class="subhead">Memisahkan mana aktivitas nyari selisih harga, dan mana instrumen buat tidur nyenyak.</p>
+      </div>
+
+      <div class="split-asymmetric">
+        <div>
+          <p>
+            Begini biar gampang kebayang sambil nyeruput kopi: orang sering mencampuradukkan dua hal yang sebenarnya beda jalur. Pertama, <span class="highlight-flood">trading</span> sebagai aktivitas mencari untung dari gerak harga. Kedua, <strong>futures</strong> sebagai alat bantu keuangan untuk mengelola risiko dan membentuk ekspektasi harga.
+          </p>
+          <p>
+            Ambil contoh sebuah maskapai penerbangan. Tiga bulan lagi mereka butuh <strong>1 juta barel minyak</strong> untuk pesawatnya terbang. Harga minyak sekarang <strong>$80 per barel</strong>, sementara kontrak futures berada di <strong>$82 per barel</strong>. Maskapai takut tiga bulan lagi harga minyak meledak ke $100 dan menggerus ongkos operasional.
+          </p>
+          <p>
+            Jadi, maskapai ambil posisi <strong>Long</strong> kontrak Oil Futures di $82—padahal mereka belum menerima minyak fisiknya. Di seberang meja, ada trader atau produsen minyak yang mau ambil posisi berlawanan (<strong>Short</strong>) di $82 karena punya pandangan harga bakal turun atau siap menampung risiko.
+          </p>
+        </div>
+
+        <aside class="kopi-note reveal-item">
+          <span class="kicker-magenta">DUA KALIMAT DI MEJA YANG SAMA</span>
+          <p><strong>Maskapai (Long):</strong> “Saya nggak bilang saya yakin minyak pasti naik. Saya cuma nggak mau bisnis saya kacau kalau beneran naik.”</p>
+          <p><strong>Trader (Short):</strong> “Saya bersedia nanggung risiko kenaikan harga itu, karena hitungan saya beda.”</p>
+          <p><strong>Intinya (Risk Transfer):</strong> Risiko dipindahkan dari pihak yang ingin menghindarinya ke pihak yang rela menanggungnya.</p>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVE LAB 1: HEDGING SIMULATOR -->
+      <div class="ink-block-blue card-wrapper">
+        <div class="section-head">
+          <span class="stamp stamp-alt">SIMULATOR 01 // MEJA TRANSAKSI MINYAK</span>
+          <h3 class="subhead">Geser Harga Minyak 3 Bulan Lagi: Apa yang Terjadi pada Maskapai &amp; Trader?</h3>
+          <p>Asumsi kontrak dikunci hari ini: kebutuhan <strong>1 juta barel</strong>, posisi maskapai <strong>Long @ $82/barel</strong>, lawan transaksi <strong>Short @ $82/barel</strong>.</p>
+        </div>
+
+        <div class="control-field" style="margin-top: var(--space-md);">
+          <label class="control-label" for="oil-slider">Harga Minyak Spot &amp; Futures 3 Bulan Lagi ($ / Barel)</label>
+          <div class="slider-row">
+            <input type="range" id="oil-slider" min="55" max="115" step="1" value="100" oninput="updateOilSim(this.value)">
+            <div class="readout-badge" id="oil-price-readout">$100</div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="setOilPreset(65)">Harga Turun ($65)</button>
+            <button type="button" class="btn btn-ghost" onclick="setOilPreset(82)">Impas ($82)</button>
+            <button type="button" class="btn btn-primary" onclick="setOilPreset(100)">Minyak Melonjak ($100)</button>
+          </div>
+        </div>
+
+        <div class="ledger-grid" style="margin-top: var(--space-lg);">
+          <div class="ledger-card is-yellow">
+            <span class="kicker-magenta">KANTONG MASKAPAI (LONG @ $82)</span>
+            <div class="ledger-row">
+              <span>1. Beli 1 juta barel minyak fisik</span>
+              <span class="num" id="airline-spot-cost">-$100 jt</span>
+            </div>
+            <div class="ledger-row">
+              <span>2. Hasil tutup kontrak Futures</span>
+              <span class="num val-pos" id="airline-fut-pnl">+$18 jt</span>
+            </div>
+            <div class="ledger-total">
+              <span>Biaya Efektif Total</span>
+              <span class="num" id="airline-net-cost">$82 jt ($82/bbl)</span>
+            </div>
+            <p id="airline-verdict" style="font-size: 0.92rem; color: var(--on-surface-variant);">
+              Meski harga pasar melambung ke $100, maskapai tetap membayar efektif ~$82/barel.
+            </p>
+          </div>
+
+          <div class="ledger-card">
+            <span class="mono-label">KANTONG TRADER LAWAN (SHORT @ $82)</span>
+            <div class="ledger-row">
+              <span>Posisi kontrak Short dibuka</span>
+              <span class="num">$82 / barel</span>
+            </div>
+            <div class="ledger-row">
+              <span>Harga penutupan 3 bulan lagi</span>
+              <span class="num" id="trader-close-price">$100 / barel</span>
+            </div>
+            <div class="ledger-total">
+              <span>Untung / Rugi Bersih</span>
+              <span class="num val-neg" id="trader-pnl">-$18 jt</span>
+            </div>
+            <p id="trader-verdict" style="font-size: 0.92rem; color: var(--on-surface-variant);">
+              Trader menanggung risiko kenaikan $18 juta yang dihindari maskapai.
+            </p>
+          </div>
+        </div>
+
+        <div class="chart-shell" style="margin-top: var(--space-lg);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+            <h4 class="subhead">Kurva Biaya Efektif Maskapai: Tanpa Hedging vs Pakai Futures</h4>
+            <span class="mono-label">SATUAN: JUTA USD (1 JUTA BAREL)</span>
+          </div>
+          <div class="chart-box" style="min-height: 240px;">
+            <svg id="oil-chart" viewBox="0 0 640 240" class="chart-svg" role="img" aria-label="Grafik perbandingan biaya efektif maskapai dengan dan tanpa hedging"></svg>
+          </div>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant);">
+            Perhatikan garis biru datar di <strong>$82 juta</strong>: hedging tidak menjamin maskapai dapat harga termurah (kalau minyak jatuh ke $65, maskapai tetap bayar efektif $82 juta), tapi berhasil menghapus ketidakpastian. Kontrak seperti ini diselesaikan lewat <strong>Physical settlement</strong> (serah terima fisik) atau <strong>Cash settlement</strong> (selisih tunai).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: CME FEDWATCH & 5 FUTURES RADARS -->
+    <section id="bab-fedwatch" class="section-block">
+      <div class="section-head">
+        <span class="stamp">BAB 02 // RADAR KEBIJAKAN &amp; SENTIMEN</span>
+        <h2 class="misregister section-title">Ironi Terbesar: Data Trader Dipakai Baca The Fed</h2>
+        <p class="subhead">Kenapa angka peluang suku bunga di berita itu lahir dari harga kontrak berjangka.</p>
+      </div>
+
+      <div class="split-reverse">
+        <div class="ink-block-yellow reveal-item">
+          <span class="kicker-magenta">RUMUS TERBALIK FED FUNDS FUTURES</span>
+          <div class="kpi-value" style="font-size: 1.75rem;">Harga = 100 − Suku Bunga</div>
+          <p>
+            Ketika media menulis <em>“Market assigns a 75% probability of a Fed rate cut”</em>, itu bukan hasil jajak pendapat ke 100 ekonom. Angka itu dihitung CME FedWatch Tool dari harga transaksi kontrak <strong>30-Day Federal Funds Futures</strong> (dengan asumsi perubahan kelipatan 25 basis points).
+          </p>
+          <p>
+            Ironisnya manis: orang yang melabeli semua trader futures penjudi sering kali ikut memakai hasil posisi para trader itu untuk membaca arah kebijakan moneter AS!
+          </p>
+        </div>
+
+        <div class="ink-block">
+          <span class="stamp stamp-alt">SIMULATOR 02 // PENERJEMAH CME FEDWATCH</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Coba Ubah Harga Kontrak 30-Day Fed Funds Futures</h3>
+          <div class="control-field" style="margin-top: var(--space-md);">
+            <label class="control-label" for="fed-slider">Harga Kontrak Futures</label>
+            <div class="slider-row">
+              <input type="range" id="fed-slider" min="95.00" max="97.00" step="0.05" value="96.00" oninput="updateFedSim(this.value)">
+              <div class="readout-badge" id="fed-price-readout">96.00</div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-ghost" onclick="setFedPreset(95.75)">95,75 (Naik)</button>
+              <button type="button" class="btn btn-secondary" onclick="setFedPreset(96.00)">96,00 (Netral)</button>
+              <button type="button" class="btn btn-primary" onclick="setFedPreset(96.25)">96,25 (Turun)</button>
+            </div>
+          </div>
+
+          <div class="ledger-grid" style="margin-top: var(--space-md);">
+            <div class="ledger-card is-yellow">
+              <span class="mono-label">EKSPEKTASI SUKU BUNGA TERSIRAT</span>
+              <div class="kpi-value" id="fed-rate-readout">4,00%</div>
+              <span class="kicker-magenta" id="fed-delta-note">ACUAN DASAR 4,00%</span>
+            </div>
+            <div class="ledger-card">
+              <span class="mono-label">SINYAL HARGA TERHADAP FOMC</span>
+              <p id="fed-narrative" style="font-size: 0.95rem;">
+                Harga di 96,00 mencerminkan ekspektasi rata-rata suku bunga sekitar 4,00%. Ingat, ini probabilitas tersirat pasar, bukan jaminan keputusan The Fed.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 OTHER FUTURES MARKETS EXPLORER -->
+      <div class="ink-block">
+        <div class="section-head">
+          <span class="mono-label">SELAIN MINYAK &amp; THE FED</span>
+          <h3 class="subhead">Lima Radar Pasar Berjangka yang Rutin Dipantau Analis</h3>
+          <p>Pilih tiap instrumen di bawah untuk mengintip apa yang dibaca pelaku pasar—dan jebakan yang sering bikin salah paham.</p>
+        </div>
+
+        <div class="radar-grid" style="margin-top: var(--space-md);">
+          <div class="radar-menu" role="tablist" aria-label="Pilih instrumen futures">
+            <button type="button" class="radar-btn is-active" id="radar-btn-0" onclick="selectRadar(0)">1. Treasury &amp; SOFR Futures</button>
+            <button type="button" class="radar-btn" id="radar-btn-1" onclick="selectRadar(1)">2. S&amp;P 500 &amp; Nasdaq-100</button>
+            <button type="button" class="radar-btn" id="radar-btn-2" onclick="selectRadar(2)">3. VIX Futures (Volatilitas)</button>
+            <button type="button" class="radar-btn" id="radar-btn-3" onclick="selectRadar(3)">4. Komoditas Fisik Lain</button>
+            <button type="button" class="radar-btn" id="radar-btn-4" onclick="selectRadar(4)">5. Laporan CFTC COT</button>
+          </div>
+
+          <div class="ink-block-recessed" id="radar-detail-panel">
+            <span class="kicker-magenta" id="radar-kicker">SUKU BUNGA &amp; LIKUIDITAS</span>
+            <h4 class="subhead" id="radar-title" style="margin-top: var(--space-xs);">U.S. Treasury Futures &amp; SOFR Futures</h4>
+            <p id="radar-body" style="margin-top: var(--space-sm);">
+              Dipakai analis (lewat alat seperti TreasuryWatch dan SOFRWatch) untuk membaca ekspektasi suku bunga jangka pendek, perubahan yield obligasi pemerintah AS, kondisi likuiditas, serta apakah kurva yield bakal makin curam (steepening) atau mendatar (flattening). SOFR futures bahkan memberi price discovery bertahun-tahun ke depan.
+            </p>
+            <div class="kopi-note" style="margin-top: var(--space-md);">
+              <span class="mono-label">CATATAN PENTING WARUNG KOPI</span>
+              <p id="radar-caveat">Perubahan ekspektasi yield ini langsung merembet ke biaya pinjaman, valuasi saham, nilai dolar, sampai keputusan alokasi aset institusi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 3: CONTANGO VS BACKWARDATION -->
+      <div class="ink-block-yellow">
+        <div class="split-asymmetric" style="align-items: center;">
+          <div class="section-head">
+            <span class="stamp">SIMULATOR 03 // BENTUK KURVA FUTURES</span>
+            <h3 class="subhead">Membaca Cuaca Pasar Lewat Contango vs Backwardation</h3>
+            <p id="curve-desc">
+              Pada kondisi <strong>Contango</strong>, kontrak jangka lebih panjang harganya lebih mahal daripada jangka pendek atau harga spot. Di pasar VIX, ini pola umum saat suasana relatif tenang; di komoditas fisik, ini dipengaruhi biaya penyimpanan dan pendanaan.
+            </p>
+            <div class="btn-row" style="margin-top: var(--space-xs);">
+              <button type="button" class="btn btn-primary" id="btn-contango" onclick="setCurveMode('contango')">Mode Contango (Normal)</button>
+              <button type="button" class="btn btn-ghost" id="btn-backwardation" onclick="setCurveMode('backwardation')">Mode Backwardation (Tegang)</button>
+            </div>
+            <p id="curve-caution" style="font-size: 0.92rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+              Tips: Cboe mengingatkan bahwa backwardation di VIX bukan sinyal otomatis bahwa pasar saham bakal terus turun.
+            </p>
+          </div>
+
+          <div class="chart-shell">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <span class="mono-label" id="curve-chart-label">KURVA HARGA: CONTANGO</span>
+              <span class="kicker-magenta" id="curve-tag">JANGKA PANJANG &gt; SPOT</span>
+            </div>
+            <div class="chart-box" style="min-height: 210px;">
+              <svg id="curve-chart" viewBox="0 0 460 210" class="chart-svg" role="img" aria-label="Diagram kurva Contango dan Backwardation"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: PRICE DISCOVERY -->
+    <section id="bab-discovery" class="section-block">
+      <div class="section-head">
+        <span class="stamp">BAB 03 // PRICE DISCOVERY</span>
+        <h2 class="misregister section-title">Pasar Bukan Bola Kristal Peramal</h2>
+        <p class="subhead">Harga futures adalah papan temu dari ekspektasi, biaya simpan, premi risiko, dan kebutuhan lindung nilai.</p>
+      </div>
+
+      <p>
+        <strong>Price discovery</strong> adalah proses saat pembeli dan penjual bertemu untuk menemukan harga yang mencerminkan informasi dan ekspektasi terbaru. Harga minyak hari ini bukan cuma soal stok di tangki pelabuhan, melainkan racikan dari potensi konflik geopolitik, keputusan OPEC, permintaan energi China, produksi Amerika Serikat, sampai kondisi ekonomi global. Penelitian di pasar energi bahkan mencatat futures sering memimpin price discovery pada <em>heating oil</em> dan <em>natural gas</em>, sementara <em>crude oil</em> melibatkan spot dan futures secara bersamaan.
+      </p>
+
+      <div class="card-grid">
+        <article class="ink-block reveal-item">
+          <span class="mono-label">LAPISAN 01</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Market-Implied Expectations</h3>
+          <p style="margin-top: var(--space-sm);">Apa yang saat ini tercermin dalam harga kontrak. Bukan berarti semua peserta pasar setuju 100% hal itu bakal terjadi.</p>
+        </article>
+        <article class="ink-block reveal-item">
+          <span class="mono-label">LAPISAN 02</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Market Positioning</h3>
+          <p style="margin-top: var(--space-sm);">Bagaimana pelaku menyusun posisi—sebagian hedging risiko bisnis, sebagian arbitrase selisih harga, sebagian lagi berspekulasi.</p>
+        </article>
+        <article class="ink-block reveal-item">
+          <span class="mono-label">LAPISAN 03</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Actual Future Outcome</h3>
+          <p style="margin-top: var(--space-sm);">Apa yang benar-benar terjadi di dunia nyata nanti. Pasar sangat bisa salah menaksir masa depan—karena harga juga memuat risk premium dan likuiditas.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: BITCOIN ECOSYSTEM -->
+    <section id="bab-bitcoin" class="section-block">
+      <div class="section-head">
+        <span class="stamp">BAB 04 // MASUK KE DUNIA BITCOIN</span>
+        <h2 class="misregister section-title">Dari Mesin Tambang sampai Meja Institusi</h2>
+        <p class="subhead">Kenapa ekosistem Bitcoin butuh derivatif—dan bagaimana leverage bisa membalik memukul harga spot.</p>
+      </div>
+
+      <p>
+        Kalau maskapai takut harga minyak naik, siapa yang paling deg-degan kalau harga Bitcoin turun? Jawabannya: <strong>Bitcoin Miner</strong>. Pendapatan mereka (<em>block subsidy</em> dan <em>transaction fees</em>) masuk dalam bentuk BTC, sedangkan tagihan listrik, perangkat mining, pendinginan, tenaga kerja, dan cicilan utang harus dibayar pakai uang fiat.
+      </p>
+
+      <!-- INTERACTIVE LAB 4: BITCOIN MINER HEDGING -->
+      <div class="ink-block-blue card-wrapper">
+        <div class="section-head">
+          <span class="stamp stamp-alt">SIMULATOR 04 // NAPAS KEUANGAN MINER BTC</span>
+          <h3 class="subhead">Target Produksi 100 BTC Bulan Depan (Biaya Operasional $7 Juta)</h3>
+          <p>Harga BTC sekarang <strong>$90.000</strong>. Miner ingin mengunci kepastian nilai <strong>$9 juta</strong> dengan mengambil posisi <strong>Short BTC Futures</strong>.</p>
+        </div>
+
+        <div class="control-field" style="margin-top: var(--space-md);">
+          <label class="control-label" for="btc-slider">Harga BTC Bulan Depan ($ / BTC)</label>
+          <div class="slider-row">
+            <input type="range" id="btc-slider" min="60000" max="120000" step="2500" value="70000" oninput="updateBtcSim(this.value)">
+            <div class="readout-badge" id="btc-price-readout">$70.000</div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="setBtcPreset(70000)">Anjlok ($70.000)</button>
+            <button type="button" class="btn btn-ghost" onclick="setBtcPreset(90000)">Tetap ($90.000)</button>
+            <button type="button" class="btn btn-secondary" onclick="setBtcPreset(110000)">Reli ($110.000)</button>
+          </div>
+        </div>
+
+        <div class="split-asymmetric" style="margin-top: var(--space-lg); align-items: center;">
+          <div class="ledger-card is-yellow">
+            <span class="kicker-magenta">PERBANDINGAN HASIL MINER (100 BTC)</span>
+            <div class="ledger-row">
+              <span>Nilai jual 100 BTC tanpa hedging</span>
+              <span class="num" id="btc-unhedged-val">$7,00 jt</span>
+            </div>
+            <div class="ledger-row">
+              <span>P&amp;L posisi Short Futures (@ $90k)</span>
+              <span class="num val-pos" id="btc-fut-pnl">+$2,00 jt</span>
+            </div>
+            <div class="ledger-total">
+              <span>Nilai Efektif Pakai Hedging</span>
+              <span class="num" id="btc-hedged-val">$9,00 jt</span>
+            </div>
+            <p id="btc-miner-verdict" style="font-size: 0.92rem; color: var(--on-surface-variant);">
+              Saat BTC jatuh ke $70.000, tanpa hedging nilai 100 BTC pas-pasan $7 juta. Dengan Short Futures, miner menjaga napas operasional tetap di ~$9 juta.
+            </p>
+          </div>
+
+          <div class="chart-shell">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <h4 class="subhead">Tanpa Hedging vs Dengan Hedging</h4>
+              <span class="mono-label">GARIS MERAH: BIAYA $7 JT</span>
+            </div>
+            <div class="chart-box" style="min-height: 210px;">
+              <svg id="btc-chart" viewBox="0 0 420 210" class="chart-svg" role="img" aria-label="Grafik perbandingan pendapatan miner BTC dengan dan tanpa hedging"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TREASURY & ETF CARDS -->
+      <div class="card-grid">
+        <article class="ink-block">
+          <span class="mono-label">AKTOR 02 // BITCOIN TREASURY COMPANIES</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Neraca 10.000 BTC vs Utang USD</h3>
+          <p style="margin-top: var(--space-sm);">
+            Jika harga BTC turun 30%, nilai aset perusahaan anjlok padahal utang USD, bunga, dan modal kerja tetap berjalan. Derivatif membantu meredam penurunan, meski ada <em>trade-off</em>: hedging kebesaran juga memangkas jatah cuan saat BTC terbang.
+          </p>
+        </article>
+        <article class="ink-block">
+          <span class="mono-label">AKTOR 03 // ETF &amp; BASIS TRADING INSTITUSI</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Portfolio Hedging &amp; Cash-and-Carry</h3>
+          <p style="margin-top: var(--space-sm);">
+            Fund bermodal $100 juta BTC bisa membuka Short Futures untuk perlindungan jangka pendek tanpa jual aset, atau menjalankan <strong>basis trading</strong>: beli BTC di spot sekaligus Short Futures demi memanen selisih harga saat kontrak jatuh tempo.
+          </p>
+        </article>
+      </div>
+
+      <!-- DOMINO EFFECT STEPPER -->
+      <div class="ink-block-yellow">
+        <div class="section-head">
+          <span class="stamp">EFEK DOMINO // LEVERAGE KE HARGA SPOT</span>
+          <h3 class="subhead">Bagaimana Likuidasi di Pasar Derivatif Menyeret Harga Bitcoin Asli</h3>
+          <p>Klik tiap langkah di rantai domino di bawah untuk melihat bagaimana taruhan berleverage di derivatif merembet ke harga spot (atau sebaliknya saat <em>Short Squeeze</em>).</p>
+        </div>
+
+        <div class="domino-track" style="margin-top: var(--space-md);" id="domino-track">
+          <button type="button" class="domino-node is-reached is-current" id="domino-0" onclick="setDominoStep(0)">
+            <span class="mono-label">LANGKAH 1</span>
+            <strong>Leverage Tinggi</strong>
+          </button>
+          <button type="button" class="domino-node" id="domino-1" onclick="setDominoStep(1)">
+            <span class="mono-label">LANGKAH 2</span>
+            <strong>Harga Mulai Turun</strong>
+          </button>
+          <button type="button" class="domino-node" id="domino-2" onclick="setDominoStep(2)">
+            <span class="mono-label">LANGKAH 3</span>
+            <strong>Kena Liquidation</strong>
+          </button>
+          <button type="button" class="domino-node" id="domino-3" onclick="setDominoStep(3)">
+            <span class="mono-label">LANGKAH 4</span>
+            <strong>Forced Selling</strong>
+          </button>
+          <button type="button" class="domino-node" id="domino-4" onclick="setDominoStep(4)">
+            <span class="mono-label">LANGKAH 5</span>
+            <strong>Menekan Spot</strong>
+          </button>
+          <button type="button" class="domino-node" id="domino-5" onclick="setDominoStep(5)">
+            <span class="mono-label">LANGKAH 6</span>
+            <strong>Domino Berikutnya</strong>
+          </button>
+        </div>
+
+        <div class="ink-block-recessed" style="margin-top: var(--space-md); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div style="flex: 1 1 320px;">
+            <span class="kicker-magenta" id="domino-step-label">TAHAP 1 DARI 6</span>
+            <p id="domino-step-desc" style="margin-top: var(--space-xs); font-weight: 500;">
+              Banyak investor membuka posisi Long BTC memakai leverage tinggi—modal kecil, daya ungkit besar.
+            </p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost" onclick="stepDomino(-1)">Mundur</button>
+            <button type="button" class="btn btn-primary" onclick="stepDomino(1)">Lanjut Domino</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 LAYERS & MYTH CLARIFICATION -->
+      <div class="split-asymmetric">
+        <div class="ink-block">
+          <span class="kicker-magenta">MELURUSKAN MITOS “$1 PUN TETAP SAYA BELI”</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Empat Fakta Keberlangsungan Jaringan</h3>
+          <ul style="margin: var(--space-md) 0 0; padding-left: var(--space-lg); display: grid; gap: var(--space-sm);">
+            <li>Harga BTC turun tidak otomatis mematikan blockchain.</li>
+            <li><strong>Difficulty</strong> Bitcoin menyesuaikan otomatis setiap <strong>2.016 blok</strong> mengikuti naik-turunnya hashrate.</li>
+            <li>Penurunan hashrate tidak bisa dianggap remeh karena berkaitan dengan biaya ekonomi untuk menyerang jaringan.</li>
+            <li>Napas penambang tetap bergantung pada <em>block subsidy</em>, <em>transaction fees</em>, efisiensi mesin, dan tarif energi.</li>
+          </ul>
+        </div>
+
+        <div class="ink-block-recessed">
+          <span class="mono-label">JANGAN CAMPURADUKKAN TIGA LAPISAN INI</span>
+          <div style="display: grid; gap: var(--space-md); margin-top: var(--space-md);">
+            <div>
+              <strong>1. Bitcoin sebagai Aset:</strong> apa nilai guna dan perannya?
+            </div>
+            <div>
+              <strong>2. Bitcoin sebagai Industri:</strong> bagaimana miner, perusahaan treasury, dan infrastruktur energinya bertahan?
+            </div>
+            <div>
+              <strong>3. Bitcoin sebagai Pasar:</strong> bagaimana spot, futures, options, dan leverage ikut membentuk harga?
+            </div>
+          </div>
+          <p class="kicker-magenta" style="margin-top: var(--space-md);">PERTANYAAN LANJUTAN</p>
+          <p style="font-size: 0.96rem; margin-top: var(--space-xs);">
+            Jika pasar derivatif BTC tumbuh jauh lebih besar daripada pasar spot, apakah harga Bitcoin masih mencerminkan permintaan aset asli atau makin disetir spekulasi berleverage?
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: VERDICT MATRIX & QUIZ -->
+    <section id="bab-vonis" class="section-block">
+      <div class="section-head">
+        <span class="stamp">BAB 05 // VONIS DI MEJA KOPI</span>
+        <h2 class="misregister section-title">Jadi, Semua Trader Itu Penjudi?</h2>
+        <p class="subhead">Instrumennya boleh sama-sama kontrak berjangka, tapi niat, posisi ekonomi, dan kontrol risikonya menentukan segalanya.</p>
+      </div>
+
+      <div class="ink-block table-wrap">
+        <table class="riso-table">
+          <thead>
+            <tr>
+              <th>Aktivitas</th>
+              <th>Tujuan Utama</th>
+              <th>Contoh Nyata</th>
+              <th>Risiko Terkontrol?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-featured">
+              <td><strong>Hedging</strong></td>
+              <td>Mengurangi ketidakpastian biaya atau pendapatan di bisnis nyata.</td>
+              <td>Maskapai Long Oil Futures; Petani kunci harga panen; Miner BTC Short Futures.</td>
+              <td>Ya — mengorbankan potensi untung ekstra demi kepastian.</td>
+            </tr>
+            <tr>
+              <td><strong>Spekulasi &amp; Arbitrase Terukur</strong></td>
+              <td>Mengambil risiko perbedaan ekspektasi atau selisih harga pasar.</td>
+              <td>Trader Short Oil @ $82; Institusi melakukan <em>cash-and-carry basis trade</em>.</td>
+              <td>Ya — sepanjang ada batas risiko, likuiditas, dan analisis.</td>
+            </tr>
+            <tr>
+              <td><strong>Perilaku Seperti Perjudian</strong></td>
+              <td>Mengejar sensasi tebakan tanpa pemahaman dan kendali risiko.</td>
+              <td>Masuk posisi leverage tinggi secara buta tanpa manajemen risiko.</td>
+              <td>Tidak — spekulasi pun bisa berubah jadi judi bila tanpa kendali.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE LAB 5: COFFEE TABLE CASE QUIZ -->
+      <div class="ink-block-yellow">
+        <div class="section-head">
+          <span class="stamp stamp-alt">SIMULATOR 05 // TEBAK PERAN WARUNG KOPI</span>
+          <h3 class="subhead">Cek Instingmu: Mana Hedger, Spekulan Terukur, dan Mana yang Berjudi?</h3>
+          <p id="quiz-progress">Skor obrolan: <strong id="quiz-score">0</strong> dari <strong>5</strong> kasus terjawab tepat.</p>
+        </div>
+
+        <div style="display: grid; gap: var(--space-md); margin-top: var(--space-md);" id="quiz-container">
+          <!-- Populated dynamically from grounded source scenarios -->
+        </div>
+      </div>
+
+      <div class="ink-block-blue">
+        <p class="kicker-magenta">PENUTUP OBROLAN</p>
+        <h3 class="subhead" style="font-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem); margin-top: var(--space-xs);">
+          “Kita tidak harus menjadi trader untuk memahami market. Tetapi kita perlu memahami market untuk bisa menilai aset secara utuh.”
+        </h3>
+        <p style="margin-top: var(--space-md);">
+          Kita bebas memilih untuk tidak ikut trading, tidak menyentuh leverage, atau tidak tertarik pada futures, options, dan prediction markets. Namun, ada perbedaan besar antara <strong>tidak ikut bermain</strong> dan <strong>tidak memahami permainan</strong>—terutama saat harga suatu aset ikut menentukan napas industri dan infrastruktur di dunia nyata.
+        </p>
+      </div>
+    </section>
+
+    <!-- FOOTER & SOURCES -->
+    <footer class="zine-footer">
+      <div>
+        <span class="mono-label">BACAAN FONDASI DARI SUMBER</span>
+        <ul class="sources-list" style="margin-top: var(--space-sm);">
+          <li><strong>Understanding CME FedWatch Methodology</strong> — cara probabilitas suku bunga dihitung dari kontrak Fed Funds Futures.</li>
+          <li><strong>CME: Price Discovery</strong> — dasar bagaimana interaksi pembeli dan penjual membentuk harga pasar.</li>
+          <li><strong>NBER: Interpreting Prediction Market Prices as Probabilities</strong> — riset tentang informasi yang terkandung dalam harga prediction market.</li>
+          <li><strong>Price Discovery in Energy Markets</strong> — kajian hubungan pasar futures dan pasar spot pada komoditas energi.</li>
+        </ul>
+      </div>
+      <p class="mono-label" style="color: var(--on-surface-variant);">
+        DISUSUN DARI NASKAH “TRADER PENJUDI? MEMAHAMI BAGAIMANA FUTURES, OPTIONS, DAN PREDICTION MARKETS MEMBENTUK DUNIA NYATA”
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    // --- DATA & STATE ---
+    const radarItems = [
+      {
+        kicker: `SUKU BUNGA & LIKUIDITAS`,
+        title: `U.S. Treasury Futures & SOFR Futures`,
+        body: `Dipantau lewat alat seperti TreasuryWatch dan SOFRWatch untuk membaca arah suku bunga jangka pendek, perubahan yield obligasi pemerintah AS, kondisi pendanaan, serta apakah kurva yield bakal lebih curam (steepening) atau mendatar (flattening). SOFR futures memberi price discovery bertahun-tahun ke depan.`,
+        caveat: `Perubahan yield Treasury berdampak langsung ke biaya pinjaman, valuasi saham, nilai dolar, dan alokasi aset institusi.`
+      },
+      {
+        kicker: `SENTIMEN PRA-PEMBUKAAN`,
+        title: `Equity Index Futures: S&P 500 & Nasdaq-100`,
+        body: `Karena diperdagangkan hampir sepanjang hari, indeks futures sering menjadi radar awal reaksi pasar terhadap berita terbaru saat bursa saham reguler masih tutup—misalnya saat raksasa teknologi merilis proyeksi laba mengecewakan, data inflasi turun, atau muncul isu geopolitik.`,
+        caveat: `Indikasi arah pembukaan pasar BUKAN ramalan arah saham untuk beberapa minggu atau bulan ke depan. Pergerakannya masih bisa berbalik sebelum sesi reguler dibuka.`
+      },
+      {
+        kicker: `KETIDAKPASTIAN & VOLATILITAS`,
+        title: `VIX Futures (Bukan Penunjuk Arah Naik/Turun)`,
+        body: `VIX sering dijuluki "fear gauge", padahal tepatnya ia mengukur ekspektasi volatilitas tersirat S&P 500 sekitar 30 hari ke depan dari harga options. VIX futures memetakan perkiraan nilai VIX saat kedaluwarsa—membentuk pola Contango saat tenang atau Backwardation saat pasar tegang.`,
+        caveat: `Cboe menegaskan bahwa kondisi backwardation di VIX futures tidak otomatis menjadi sinyal bahwa pasar saham pasti bearish.`
+      },
+      {
+        kicker: `PASOKAN & PERMINTAAN FISIK`,
+        title: `Commodity Futures: Emas, Tembaga, Gas Alam, hingga Aluminium`,
+        body: `Bukan hanya minyak mentah Brent; komoditas energi dan logam industri ikut memberi petunjuk denyut ekonomi global. Yang dibaca bukan cuma harga kontraknya, melainkan bentuk kurvanya—apakah lebih mahal atau lebih murah ketimbang harga spot.`,
+        caveat: `Bentuk kurva komoditas fisik dipengaruhi biaya penyimpanan, pembiayaan, stok yang tersedia, dan convenience yield (nilai memegang barang sekarang dibanding nanti).`
+      },
+      {
+        kicker: `PETA POSISI PELAKU PASAR`,
+        title: `CFTC Commitments of Traders (COT)`,
+        body: `Berbeda dari harga kontrak, COT adalah laporan mingguan dari regulator derivatif AS (CFTC) yang memetakan posisi Producer/commercial users, Asset managers, Leveraged funds, dan Dealer/intermediary—apakah mereka menambah Long, menambah Short, atau mengurangi eksposur.`,
+        caveat: `COT rilis mingguan berbasis data hari Selasa (ada jeda waktu). Lagipula, posisi Long besar pada emas belum tentu taruhan harga pasti naik—bisa jadi bagian strategi hedging atau spread.`
+      }
+    ];
+
+    const dominoSteps = [
+      {
+        label: `TAHAP 1 DARI 6 // PEMBUKA`,
+        text: `Banyak investor mengambil posisi Long BTC dengan leverage tinggi—daya ungkit besar yang sangat sensitif terhadap penurunan harga.`
+      },
+      {
+        label: `TAHAP 2 DARI 6 // PEMICU`,
+        text: `Harga Bitcoin mulai bergerak turun menembus ambang batas margin para pemegang posisi leverage tinggi.`
+      },
+      {
+        label: `TAHAP 3 DARI 6 // PENUTUPAN PAKSA`,
+        text: `Posisi Long yang kehabisan margin mengalami liquidation otomatis oleh sistem bursa derivatif.`
+      },
+      {
+        label: `TAHAP 4 DARI 6 // TEKANAN JUAL`,
+        text: `Forced selling dari likuidasi tersebut membanjiri buku order dan memperbesar tekanan jual di pasar.`
+      },
+      {
+        label: `TAHAP 5 DARI 6 // REMBETAN KE SPOT`,
+        text: `Harga pasar spot BTC ikut tertekan turun melalui mekanisme hedging dan arbitrase antar pasar.`
+      },
+      {
+        label: `TAHAP 6 DARI 6 // EFEK BERANTAI`,
+        text: `Penurunan spot yang lebih dalam memicu liquidation pada lapisan posisi Long berikutnya (atau sebaliknya ke arah atas saat Short Squeeze).`
+      }
+    ];
+
+    const quizCases = [
+      {
+        id: 0,
+        actor: `Maskapai penerbangan beli Long Oil Futures @ $82 untuk kebutuhan avtur 3 bulan lagi.`,
+        correct: `hedger`,
+        explain: `Tepat! Maskapai tidak menebak arah harga; mereka mengunci kepastian biaya operasional dari risiko lonjakan minyak.`
+      },
+      {
+        id: 1,
+        actor: `Bitcoin Miner buka Short BTC Futures untuk mengunci nilai 100 BTC buat bayar listrik fiat.`,
+        correct: `hedger`,
+        explain: `Benar! Pendapatan miner dalam BTC sementara tagihan listrik dan infrastruktur pakai fiat—hedging menjaga kepastian arus kas.`
+      },
+      {
+        id: 2,
+        actor: `Institusi beli BTC spot sekaligus Short Futures (cash-and-carry) demi selisih konvergensi harga.`,
+        correct: `spekulan`,
+        explain: `Pas! Ini strategi basis trading (arbitrase terukur), bukan taruhan membabi buta atas arah naik-turunnya pasar.`
+      },
+      {
+        id: 3,
+        actor: `Trader ambil Short Oil @ $82 karena punya hitungan berbeda dan siap menanggung risiko kenaikan.`,
+        correct: `spekulan`,
+        explain: `Betul! Mereka bertindak sebagai pihak yang bersedia menerima transfer risiko dari maskapai berdasarkan analisis pasar.`
+      },
+      {
+        id: 4,
+        actor: `Pemain masuk posisi leverage tinggi cuma ikut-ikutan tebak arah tanpa memahami dan mengendalikan risiko.`,
+        correct: `penjudi`,
+        explain: `Tepat sasaran! Sumber menegaskan: spekulasi bisa berubah menjadi perilaku seperti perjudian jika dilakukan tanpa pemahaman dan kendali risiko.`
+      }
+    ];
+
+    const quizState = {
+      answers: {}
+    };
+    let currentDomino = 0;
+    let currentCurve = 'contango';
+
+    // --- HELPER FOR CSS VARIABLES ---
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    // --- SIMULATOR 1: OIL HEDGING ---
+    function setOilPreset(val) {
+      const slider = document.getElementById('oil-slider');
+      if (slider) slider.value = val;
+      updateOilSim(val);
+    }
+
+    function updateOilSim(rawVal) {
+      const price = Number(rawVal);
+      const locked = 82;
+      const futPnl = price - locked; // in million USD for 1M barrels
+      const spotCost = price; // million USD
+      const netCost = spotCost - futPnl; // always 82
+      const traderPnl = locked - price;
+
+      const elReadout = document.getElementById('oil-price-readout');
+      const elSpot = document.getElementById('airline-spot-cost');
+      const elFut = document.getElementById('airline-fut-pnl');
+      const elNet = document.getElementById('airline-net-cost');
+      const elVerdict = document.getElementById('airline-verdict');
+      const elTraderClose = document.getElementById('trader-close-price');
+      const elTraderPnl = document.getElementById('trader-pnl');
+      const elTraderVerdict = document.getElementById('trader-verdict');
+
+      if (elReadout) elReadout.textContent = `$${price}`;
+      if (elSpot) elSpot.textContent = `-$${spotCost} jt`;
+      if (elFut) {
+        elFut.textContent = `${futPnl >= 0 ? '+' : '-'}$${Math.abs(futPnl)} jt`;
+        elFut.className = `num ${futPnl >= 0 ? 'val-pos' : 'val-neg'}`;
+      }
+      if (elNet) elNet.textContent = `$${netCost} jt ($${netCost}/bbl)`;
+      if (elTraderClose) elTraderClose.textContent = `$${price} / barel`;
+      if (elTraderPnl) {
+        elTraderPnl.textContent = `${traderPnl >= 0 ? '+' : '-'}$${Math.abs(traderPnl)} jt`;
+        elTraderPnl.className = `num ${traderPnl >= 0 ? 'val-pos' : 'val-neg'}`;
+      }
+
+      if (elVerdict && elTraderVerdict) {
+        if (price > locked) {
+          elVerdict.textContent = `Minyak fisik memang mahal ($${price} jt), tapi profit futures +$${futPnl} jt menutup selisihnya. Biaya tetap ~$82 jt.`;
+          elTraderVerdict.textContent = `Trader Short menanggung rugi $${Math.abs(traderPnl)} jt—itulah risiko kenaikan yang dihindari maskapai.`;
+        } else if (price < locked) {
+          elVerdict.textContent = `Minyak fisik lebih murah ($${price} jt), namun posisi futures rugi -$${Math.abs(futPnl)} jt. Biaya efektif tetap ~$82 jt.`;
+          elTraderVerdict.textContent = `Harga turun sesuai perkiraan Trader Short, sehingga mereka meraih profit +$${traderPnl} jt.`;
+        } else {
+          elVerdict.textContent = `Harga tepat di $82: kontrak impas, biaya efektif tetap $82 juta sesuai anggaran.`;
+          elTraderVerdict.textContent = `Posisi Short impas di $82 dengan untung/rugi $0.`;
+        }
+      }
+
+      drawOilChart(price);
+    }
+
+    function drawOilChart(currentPrice) {
+      const svg = document.getElementById('oil-chart');
+      if (!svg) return;
+
+      const xMin = 55;
+      const xMax = 115;
+      const yMin = 50;
+      const yMax = 120;
+      const padL = 56;
+      const padR = 24;
+      const padT = 22;
+      const padB = 34;
+      const w = 640 - padL - padR;
+      const h = 240 - padT - padB;
+
+      const mapX = function(p) { return padL + ((p - xMin) / (xMax - xMin)) * w; };
+      const mapY = function(c) { return padT + h - ((c - yMin) / (yMax - yMin)) * h; };
+
+      const cx = mapX(currentPrice);
+      const cyUnhedged = mapY(currentPrice);
+      const cyHedged = mapY(82);
+
+      svg.innerHTML = `
+        <line x1="${padL}" y1="${mapY(60)}" x2="${padL + w}" y2="${mapY(60)}" class="grid-line"></line>
+        <line x1="${padL}" y1="${mapY(82)}" x2="${padL + w}" y2="${mapY(82)}" class="grid-line"></line>
+        <line x1="${padL}" y1="${mapY(100)}" x2="${padL + w}" y2="${mapY(100)}" class="grid-line"></line>
+
+        <line x1="${padL}" y1="${padT + h}" x2="${padL + w}" y2="${padT + h}" class="baseline-rule"></line>
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + h}" class="baseline-rule"></line>
+
+        <text x="${padL - 8}" y="${mapY(60) + 4}" text-anchor="end" class="axis-text">$60M</text>
+        <text x="${padL - 8}" y="${mapY(82) + 4}" text-anchor="end" class="axis-text">$82M</text>
+        <text x="${padL - 8}" y="${mapY(100) + 4}" text-anchor="end" class="axis-text">$100M</text>
+
+        <text x="${mapX(65)}" y="${padT + h + 20}" text-anchor="middle" class="axis-text">$65</text>
+        <text x="${mapX(82)}" y="${padT + h + 20}" text-anchor="middle" class="axis-text">$82</text>
+        <text x="${mapX(100)}" y="${padT + h + 20}" text-anchor="middle" class="axis-text">$100</text>
+        <text x="${padL + w}" y="${padT + h + 20}" text-anchor="end" class="axis-text">HARGA SPOT →</text>
+
+        <!-- Unhedged line -->
+        <line x1="${mapX(55)}" y1="${mapY(55)}" x2="${mapX(115)}" y2="${mapY(115)}" stroke="var(--data-2)" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round"></line>
+        <text x="${mapX(107)}" y="${mapY(111)}" text-anchor="end" class="anno-text" style="fill: var(--data-2);">TANPA HEDGING</text>
+
+        <!-- Hedged flat line -->
+        <line x1="${mapX(55)}" y1="${cyHedged}" x2="${mapX(115)}" y2="${cyHedged}" stroke="var(--data-1)" stroke-width="4" stroke-linecap="round"></line>
+        <text x="${mapX(68)}" y="${cyHedged - 10}" text-anchor="middle" class="anno-text" style="fill: var(--data-1);">TERKUNCI $82 JT</text>
+
+        <!-- Current vertical marker -->
+        <line x1="${cx}" y1="${padT}" x2="${cx}" y2="${padT + h}" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="2 3"></line>
+        <circle cx="${cx}" cy="${cyUnhedged}" r="6.5" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"></circle>
+        <circle cx="${cx}" cy="${cyHedged}" r="6.5" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"></circle>
+      `;
+    }
+
+    // --- SIMULATOR 2: FED FUNDS FUTURES ---
+    function setFedPreset(val) {
+      const slider = document.getElementById('fed-slider');
+      if (slider) slider.value = val.toFixed(2);
+      updateFedSim(val);
+    }
+
+    function updateFedSim(rawVal) {
+      const price = Number(rawVal);
+      const rate = 100 - price;
+      const diffBps = Math.round((rate - 4.00) * 100);
+
+      const elPrice = document.getElementById('fed-price-readout');
+      const elRate = document.getElementById('fed-rate-readout');
+      const elDelta = document.getElementById('fed-delta-note');
+      const elNarr = document.getElementById('fed-narrative');
+
+      if (elPrice) elPrice.textContent = price.toFixed(2).replace('.', ',');
+      if (elRate) elRate.textContent = `${rate.toFixed(2).replace('.', ',')}%`;
+
+      if (elDelta && elNarr) {
+        if (diffBps < 0) {
+          elDelta.textContent = `TURUN ${Math.abs(diffBps)} BPS DARI 4,00%`;
+          elNarr.textContent = `Harga kontrak naik ke ${price.toFixed(2).replace('.', ',')}, artinya pelaku pasar sedang mematok ekspektasi suku bunga lebih rendah (${rate.toFixed(2).replace('.', ',')}%).`;
+        } else if (diffBps > 0) {
+          elDelta.textContent = `NAIK +${diffBps} BPS DARI 4,00%`;
+          elNarr.textContent = `Harga kontrak turun ke ${price.toFixed(2).replace('.', ',')}, menandakan ekspektasi suku bunga lebih tinggi (${rate.toFixed(2).replace('.', ',')}%).`;
+        } else {
+          elDelta.textContent = `ACUAN DASAR 4,00%`;
+          elNarr.textContent = `Harga di 96,00 mencerminkan ekspektasi rata-rata suku bunga sekitar 4,00%. Ingat, ini probabilitas tersirat pasar, bukan jaminan keputusan The Fed.`;
+        }
+      }
+    }
+
+    // --- RADAR SELECTOR ---
+    function selectRadar(idx) {
+      const item = radarItems[idx];
+      if (!item) return;
+
+      for (let i = 0; i < radarItems.length; i++) {
+        const btn = document.getElementById(`radar-btn-${i}`);
+        if (btn) {
+          btn.classList.toggle('is-active', i === idx);
+        }
+      }
+
+      const elKicker = document.getElementById('radar-kicker');
+      const elTitle = document.getElementById('radar-title');
+      const elBody = document.getElementById('radar-body');
+      const elCaveat = document.getElementById('radar-caveat');
+
+      if (elKicker) elKicker.textContent = item.kicker;
+      if (elTitle) elTitle.textContent = item.title;
+      if (elBody) elBody.textContent = item.body;
+      if (elCaveat) elCaveat.textContent = item.caveat;
+    }
+
+    // --- SIMULATOR 3: CONTANGO VS BACKWARDATION ---
+    function setCurveMode(mode) {
+      currentCurve = mode;
+      const btnC = document.getElementById('btn-contango');
+      const btnB = document.getElementById('btn-backwardation');
+      const elDesc = document.getElementById('curve-desc');
+      const elLabel = document.getElementById('curve-chart-label');
+      const elTag = document.getElementById('curve-tag');
+
+      if (btnC && btnB) {
+        if (mode === 'contango') {
+          btnC.className = 'btn btn-primary';
+          btnB.className = 'btn btn-ghost';
+        } else {
+          btnC.className = 'btn btn-ghost';
+          btnB.className = 'btn btn-primary';
+        }
+      }
+
+      if (mode === 'contango') {
+        if (elDesc) elDesc.innerHTML = `Pada kondisi <strong>Contango</strong>, kontrak jangka lebih panjang harganya lebih mahal daripada jangka pendek atau harga spot. Di pasar VIX, ini pola umum saat suasana relatif tenang; di komoditas fisik, ini dipengaruhi biaya penyimpanan dan pendanaan.`;
+        if (elLabel) elLabel.textContent = `KURVA HARGA: CONTANGO`;
+        if (elTag) elTag.textContent = `JANGKA PANJANG > SPOT`;
+      } else {
+        if (elDesc) elDesc.innerHTML = `Pada kondisi <strong>Backwardation</strong>, kontrak jangka pendek justru lebih mahal daripada jangka panjang. Ini menandakan pasar sedang menghadapi ketidakpastian atau kebutuhan perlindungan risiko dalam waktu dekat.`;
+        if (elLabel) elLabel.textContent = `KURVA HARGA: BACKWARDATION`;
+        if (elTag) elTag.textContent = `JANGKA PENDEK > PANJANG`;
+      }
+
+      drawCurveChart(mode);
+    }
+
+    function drawCurveChart(mode) {
+      const svg = document.getElementById('curve-chart');
+      if (!svg) return;
+
+      const pts = mode === 'contango'
+        ? [
+            { label: `SPOT`, y: 148 },
+            { label: `1 BLN`, y: 132 },
+            { label: `3 BLN`, y: 108 },
+            { label: `6 BLN`, y: 80 },
+            { label: `12 BLN`, y: 54 }
+          ]
+        : [
+            { label: `SPOT`, y: 52 },
+            { label: `1 BLN`, y: 68 },
+            { label: `3 BLN`, y: 96 },
+            { label: `6 BLN`, y: 126 },
+            { label: `12 BLN`, y: 146 }
+          ];
+
+      const xs = [54, 142, 230, 318, 406];
+      const baseLineY = 172;
+      const lineColor = mode === 'contango' ? 'var(--data-1)' : 'var(--data-2)';
+
+      let pathD = `M ${xs[0]} ${pts[0].y}`;
+      for (let i = 1; i < pts.length; i++) {
+        pathD += ` L ${xs[i]} ${pts[i].y}`;
+      }
+      const areaD = `${pathD} L ${xs[4]} ${baseLineY} L ${xs[0]} ${baseLineY} Z`;
+
+      let nodesHtml = '';
+      for (let i = 0; i < pts.length; i++) {
+        nodesHtml += `
+          <circle cx="${xs[i]}" cy="${pts[i].y}" r="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"></circle>
+          <text x="${xs[i]}" y="${baseLineY + 20}" text-anchor="middle" class="axis-text">${pts[i].label}</text>
+        `;
+      }
+
+      svg.innerHTML = `
+        <line x1="30" y1="60" x2="430" y2="60" class="grid-line"></line>
+        <line x1="30" y1="115" x2="430" y2="115" class="grid-line"></line>
+        <line x1="30" y1="${baseLineY}" x2="430" y2="${baseLineY}" class="baseline-rule"></line>
+
+        <path d="${areaD}" fill="${lineColor}" opacity="0.22" style="mix-blend-mode: multiply;"></path>
+        <path d="${pathD}" fill="none" stroke="${lineColor}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        ${nodesHtml}
+      `;
+    }
+
+    // --- SIMULATOR 4: BTC MINER ---
+    function setBtcPreset(val) {
+      const slider = document.getElementById('btc-slider');
+      if (slider) slider.value = val;
+      updateBtcSim(val);
+    }
+
+    function updateBtcSim(rawVal) {
+      const price = Number(rawVal);
+      const entry = 90000;
+      const unhedgedM = (100 * price) / 1000000;
+      const futPnlM = (100 * (entry - price)) / 1000000;
+      const hedgedM = unhedgedM + futPnlM; // always 9.00M
+
+      const elPrice = document.getElementById('btc-price-readout');
+      const elUnhedged = document.getElementById('btc-unhedged-val');
+      const elFut = document.getElementById('btc-fut-pnl');
+      const elHedged = document.getElementById('btc-hedged-val');
+      const elVerdict = document.getElementById('btc-miner-verdict');
+
+      if (elPrice) elPrice.textContent = `$${price.toLocaleString('id-ID')}`;
+      if (elUnhedged) elUnhedged.textContent = `$${unhedgedM.toFixed(2).replace('.', ',')} jt`;
+      if (elFut) {
+        elFut.textContent = `${futPnlM >= 0 ? '+' : '-'}$${Math.abs(futPnlM).toFixed(2).replace('.', ',')} jt`;
+        elFut.className = `num ${futPnlM >= 0 ? 'val-pos' : 'val-neg'}`;
+      }
+      if (elHedged) elHedged.textContent = `$${hedgedM.toFixed(2).replace('.', ',')} jt`;
+
+      if (elVerdict) {
+        if (price < 70000) {
+          elVerdict.textContent = `Tanpa hedging, pendapatan jatuh ke $${unhedgedM.toFixed(2).replace('.', ',')} jt (di bawah biaya operasional $7 jt!). Short Futures menyelamatkan nilai tetap $9 jt.`;
+        } else if (price < entry) {
+          elVerdict.textContent = `Harga turun di bawah $90k; profit Short Futures +$${futPnlM.toFixed(2).replace('.', ',')} jt menjaga pendapatan miner aman di $9 jt.`;
+        } else if (price > entry) {
+          elVerdict.textContent = `Penjualan spot tembus $${unhedgedM.toFixed(2).replace('.', ',')} jt, namun rugi futures -$${Math.abs(futPnlM).toFixed(2).replace('.', ',')} jt membuat hasil tetap $9 jt. Miner melepas untung ekstra demi kepastian.`;
+        } else {
+          elVerdict.textContent = `Harga stabil di $90.000; nilai efektif 100 BTC tetap $9 juta dengan buffer $2 juta di atas biaya listrik & operasional.`;
+        }
+      }
+
+      drawBtcChart(unhedgedM, hedgedM);
+    }
+
+    function drawBtcChart(unhedgedM, hedgedM) {
+      const svg = document.getElementById('btc-chart');
+      if (!svg) return;
+
+      const maxM = 13;
+      const baseLineY = 175;
+      const topY = 25;
+      const scaleH = baseLineY - topY;
+      const mapY = function(m) { return baseLineY - (m / maxM) * scaleH; };
+
+      const yCost = mapY(7);
+      const yUnhedged = mapY(unhedgedM);
+      const yHedged = mapY(hedgedM);
+
+      const barUnhedgedH = baseLineY - yUnhedged;
+      const barHedgedH = baseLineY - yHedged;
+
+      svg.innerHTML = `
+        <line x1="48" y1="${mapY(10)}" x2="390" y2="${mapY(10)}" class="grid-line"></line>
+        <line x1="48" y1="${mapY(5)}" x2="390" y2="${mapY(5)}" class="grid-line"></line>
+        <line x1="48" y1="${baseLineY}" x2="390" y2="${baseLineY}" class="baseline-rule"></line>
+
+        <text x="40" y="${mapY(5) + 4}" text-anchor="end" class="axis-text">$5M</text>
+        <text x="40" y="${mapY(10) + 4}" text-anchor="end" class="axis-text">$10M</text>
+
+        <!-- Bars with Riso overprint multiply -->
+        <rect x="92" y="${yUnhedged}" width="84" height="${barUnhedgedH}" rx="3" class="chart-mark-magenta"></rect>
+        <rect x="234" y="${yHedged}" width="84" height="${barHedgedH}" rx="3" class="chart-mark-blue"></rect>
+
+        <!-- Operational threshold $7M -->
+        <line x1="48" y1="${yCost}" x2="390" y2="${yCost}" stroke="var(--data-4)" stroke-width="2.5" stroke-dasharray="6 4"></line>
+        <text x="386" y="${yCost - 6}" text-anchor="end" class="anno-text" style="fill: var(--warning);">BATAS BIAYA $7M</text>
+
+        <text x="134" y="${yUnhedged - 8}" text-anchor="middle" class="anno-text">$${unhedgedM.toFixed(1)}M</text>
+        <text x="276" y="${yHedged - 8}" text-anchor="middle" class="anno-text">$${hedgedM.toFixed(1)}M</text>
+
+        <text x="134" y="${baseLineY + 18}" text-anchor="middle" class="axis-text">TANPA HEDGING</text>
+        <text x="276" y="${baseLineY + 18}" text-anchor="middle" class="axis-text">PAKAI SHORT FUTURES</text>
+      `;
+    }
+
+    // --- DOMINO STEPPER ---
+    function setDominoStep(idx) {
+      if (idx < 0) idx = 0;
+      if (idx >= dominoSteps.length) idx = dominoSteps.length - 1;
+      currentDomino = idx;
+
+      for (let i = 0; i < dominoSteps.length; i++) {
+        const node = document.getElementById(`domino-${i}`);
+        if (node) {
+          node.classList.toggle('is-reached', i <= idx);
+          node.classList.toggle('is-current', i === idx);
+        }
+      }
+
+      const elLabel = document.getElementById('domino-step-label');
+      const elDesc = document.getElementById('domino-step-desc');
+      if (elLabel) elLabel.textContent = dominoSteps[idx].label;
+      if (elDesc) elDesc.textContent = dominoSteps[idx].text;
+    }
+
+    function stepDomino(delta) {
+      let next = currentDomino + delta;
+      if (next >= dominoSteps.length) next = 0;
+      if (next < 0) next = dominoSteps.length - 1;
+      setDominoStep(next);
+    }
+
+    // --- QUIZ RENDERER & HANDLER ---
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      let html = '';
+      for (let i = 0; i < quizCases.length; i++) {
+        const item = quizCases[i];
+        const chosen = quizState.answers[item.id];
+        const isCorrect = chosen === item.correct;
+
+        html += `
+          <div class="ledger-card">
+            <span class="mono-label">KASUS 0${i + 1}</span>
+            <p style="font-weight: 600;">${item.actor}</p>
+            <div class="quiz-options">
+              <button type="button" class="btn ${chosen === 'hedger' ? 'btn-primary' : 'btn-ghost'}" onclick="answerQuiz(${item.id}, 'hedger')">Hedger</button>
+              <button type="button" class="btn ${chosen === 'spekulan' ? 'btn-primary' : 'btn-ghost'}" onclick="answerQuiz(${item.id}, 'spekulan')">Spekulan / Arbitrase</button>
+              <button type="button" class="btn ${chosen === 'penjudi' ? 'btn-primary' : 'btn-ghost'}" onclick="answerQuiz(${item.id}, 'penjudi')">Perilaku Judi</button>
+            </div>
+            ${chosen ? `
+              <div class="quiz-feedback ${isCorrect ? 'is-correct' : ''}">
+                <span class="kicker-magenta">${isCorrect ? 'COCOK!' : 'HAMPIR TEPAT — CEK LAGI'}</span>
+                <p style="font-size: 0.94rem;">${item.explain}</p>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+
+      let score = 0;
+      for (let i = 0; i < quizCases.length; i++) {
+        if (quizState.answers[quizCases[i].id] === quizCases[i].correct) {
+          score++;
+        }
+      }
+      const elScore = document.getElementById('quiz-score');
+      if (elScore) elScore.textContent = String(score);
+    }
+
+    function answerQuiz(id, choice) {
+      quizState.answers[id] = choice;
+      renderQuiz();
+    }
+
+    // --- SCROLL REVEAL ---
+    function initReveals() {
+      const items = document.querySelectorAll('.reveal-item');
+      if (!('IntersectionObserver' in window)) {
+        for (let i = 0; i < items.length; i++) {
+          items[i].classList.add('is-visible');
+        }
+        return;
+      }
+
+      const observer = new IntersectionObserver(function(entries) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('is-visible');
+            observer.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.1 });
+
+      for (let i = 0; i < items.length; i++) {
+        observer.observe(items[i]);
+      }
+    }
+
+    // --- BOOTSTRAP ---
+    window.addEventListener('DOMContentLoaded', function() {
+      updateOilSim(100);
+      updateFedSim(96.00);
+      selectRadar(0);
+      setCurveMode('contango');
+      updateBtcSim(70000);
+      setDominoStep(0);
+      renderQuiz();
+      initReveals();
+    });
+  </script>
+</body>
+</html>
